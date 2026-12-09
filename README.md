@@ -1,8 +1,35 @@
-# React + Vite
+# Travel Guru
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A travel booking web app built with React + Vite. Browse destinations around Bangladesh, pick travel dates, and search for places to stay — currently showcasing Cox&apos;s Bazar, home of the world&apos;s longest natural sandy beach.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Destination home page with a hero slider
+- Booking page with date picker and guest selection
+- Hotel search results with:
+  - Search stays by name or amenity (e.g. "WiFi", "Pool")
+  - Sort by price: low to high or high to low
+  - Live result count and an empty state when nothing matches
+- Login and registration pages with social login
+
+## Tech stack
+
+- React 18 + Vite
+- React Router 6
+- Tailwind CSS + DaisyUI
+- react-datepicker / react-calendar
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+## Changelog
+
+### v0.1.0 — 9 Dec 2026
+
+- Hotel search results are now data-driven: `HotelCart` renders any hotel passed in as a prop instead of one hardcoded card.
+- Added search by stay name or amenity, price sorting (low to high / high to low), a live stays count and an empty state to the search page.
+- Fixed the hotel card showing "4 guest" four times (now guests / bedrooms / beds / baths), the "Wif" and "Cancellation fexibility availiable" typos, and added alt text to card images.
