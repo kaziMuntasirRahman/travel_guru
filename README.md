@@ -8,7 +8,8 @@ A travel booking web app built with React + Vite. Browse destinations around Ban
 - Booking page with date picker and guest selection
 - Hotel search results with:
   - Search stays by name or amenity (e.g. "WiFi", "Pool")
-  - Sort by price: low to high or high to low
+  - Sort by price (low to high or high to low) or top rated
+  - Minimum-guests filter (2+, 4+ or 6+) and a clear-filters button
   - Live result count and an empty state when nothing matches
 - Login and registration pages with social login
 
@@ -27,6 +28,12 @@ npm run dev
 ```
 
 ## Changelog
+
+### v0.2.0 — 21 Dec 2026
+
+- Added a minimum-guests filter, top-rated sorting and a clear-filters button to the hotel search page.
+- Hotel card images now lazy-load, and ratings show one decimal place with the review count.
+
 
 ### v0.1.0 — 9 Dec 2026
 
