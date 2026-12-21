@@ -53,21 +53,25 @@ const hotels = [
 const SearchHotel = () => {
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState("recommended");
+  const [minGuests, setMinGuests] = useState(0);
 
   const visibleHotels = useMemo(() => {
     const query = search.trim().toLowerCase();
-    const filtered = query
-      ? hotels.filter((hotel) =>
-          `${hotel.title} ${hotel.amenities}`.toLowerCase().includes(query)
-        )
-      : [...hotels];
+    const filtered = hotels.filter((hotel) => {
+      const matchesSearch =
+        !query ||
+        `${hotel.title} ${hotel.amenities}`.toLowerCase().includes(query);
+      return matchesSearch && hotel.guests >= minGuests;
+    });
     if (sort === "price-asc") {
       filtered.sort((a, b) => a.pricePerNight - b.pricePerNight);
     } else if (sort === "price-desc") {
       filtered.sort((a, b) => b.pricePerNight - a.pricePerNight);
+    } else if (sort === "rating-desc") {
+      filtered.sort((a, b) => b.rating - a.rating);
     }
     return filtered;
-  }, [search, sort]);
+  }, [search, sort, minGuests]);
 
   return (
     <div className="w-screen h-screen overflow-x-hidden bg-white pb-8">
@@ -99,11 +103,36 @@ const SearchHotel = () => {
               <option value="recommended">Recommended</option>
               <option value="price-asc">Price: low to high</option>
               <option value="price-desc">Price: high to low</option>
+              <option value="rating-desc">Top rated</option>
             </select>
+            <select
+              value={minGuests}
+              onChange={(e) => setMinGuests(Number(e.target.value))}
+              className="select select-bordered"
+              aria-label="Minimum guests"
+            >
+              <option value={0}>Any guests</option>
+              <option value={2}>2+ guests</option>
+              <option value={4}>4+ guests</option>
+              <option value={6}>6+ guests</option>
+            </select>
+            {(search || sort !== "recommended" || minGuests > 0) && (
+              <button
+                type="button"
+                className="btn btn-ghost"
+                onClick={() => {
+                  setSearch("");
+                  setSort("recommended");
+                  setMinGuests(0);
+                }}
+              >
+                Clear filters
+              </button>
+            )}
           </div>
           <div id="content" className="flex flex-col gap-11">
             {visibleHotels.length === 0 ? (
-              <p className="text-[#6a6a6a] text-base">No stays match &quot;{search}&quot;. Try a different search.</p>
+              <p className="text-[#6a6a6a] text-base">No stays match your filters. Try a different search or clear the filters.</p>
             ) : (
               visibleHotels.map((hotel) => (
                 <HotelCart key={hotel.id} hotel={hotel} />
