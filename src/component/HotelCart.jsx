@@ -16,7 +16,7 @@ const DEFAULT_HOTEL = {
 const HotelCart = ({ hotel = DEFAULT_HOTEL }) => {
   return (
     <div className="bg-slate-50 flex justify-between items-center gap-8">
-      <img src={hotel.image} alt={hotel.title} className="h-[188px]" />
+      <img src={hotel.image} alt={hotel.title} loading="lazy" className="h-[188px]" />
       <section className=" flex flex-col gap-3 w-80">
         <h3 className="text-black text-lg font-medium leading-relaxed">{hotel.title}</h3>
         <div className="text-[#6a6a6a] text-base font-normal flex gap-2.5">
@@ -34,7 +34,7 @@ const HotelCart = ({ hotel = DEFAULT_HOTEL }) => {
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2 mr-5">
             <img src="images/icons/star_1_.png" alt="star rating" className="w-4" />
-            <h3 className="text-black text-sm font-medium">{hotel.rating} ({hotel.reviews})</h3>
+            <h3 className="text-black text-sm font-medium">{hotel.rating.toFixed(1)} ({hotel.reviews} reviews)</h3>
           </div>
           <h3 className="text-black text-lg font-medium">${hotel.pricePerNight}/<span className="font-light">night</span></h3>
           <div className="text-[#898989] text-sm font-light">${hotel.totalPrice} total</div>
