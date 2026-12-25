@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+
 const DEFAULT_HOTEL = {
   image: "images/hotel-1.png",
   title: "Light bright airy stylish apt & safe peaceful stay",
@@ -14,6 +16,31 @@ const DEFAULT_HOTEL = {
 };
 
 const HotelCart = ({ hotel = DEFAULT_HOTEL }) => {
+  const storageKey = `travel-guru:saved:${hotel.title}`;
+  const [saved, setSaved] = useState(false);
+
+  useEffect(() => {
+    try {
+      setSaved(window.localStorage.getItem(storageKey) === "1");
+    } catch {
+      setSaved(false);
+    }
+  }, [storageKey]);
+
+  const toggleSaved = () => {
+    const next = !saved;
+    setSaved(next);
+    try {
+      if (next) {
+        window.localStorage.setItem(storageKey, "1");
+      } else {
+        window.localStorage.removeItem(storageKey);
+      }
+    } catch {
+      // Saving is optional; keep the toggle working for this session.
+    }
+  };
+
   return (
     <div className="bg-slate-50 flex justify-between items-center gap-8">
       <img src={hotel.image} alt={hotel.title} loading="lazy" className="h-[188px]" />
@@ -38,6 +65,14 @@ const HotelCart = ({ hotel = DEFAULT_HOTEL }) => {
           </div>
           <h3 className="text-black text-lg font-medium">${hotel.pricePerNight}/<span className="font-light">night</span></h3>
           <div className="text-[#898989] text-sm font-light">${hotel.totalPrice} total</div>
+          <button
+            type="button"
+            onClick={toggleSaved}
+            aria-pressed={saved}
+            className="btn btn-sm btn-ghost text-black"
+          >
+            {saved ? "Saved" : "Save stay"}
+          </button>
         </div>
 
       </section>
