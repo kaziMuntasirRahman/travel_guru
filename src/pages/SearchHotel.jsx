@@ -54,6 +54,7 @@ const SearchHotel = () => {
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState("recommended");
   const [minGuests, setMinGuests] = useState(0);
+  const [maxPrice, setMaxPrice] = useState(0);
 
   const visibleHotels = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -61,7 +62,8 @@ const SearchHotel = () => {
       const matchesSearch =
         !query ||
         `${hotel.title} ${hotel.amenities}`.toLowerCase().includes(query);
-      return matchesSearch && hotel.guests >= minGuests;
+      const matchesPrice = maxPrice === 0 || hotel.pricePerNight <= maxPrice;
+      return matchesSearch && hotel.guests >= minGuests && matchesPrice;
     });
     if (sort === "price-asc") {
       filtered.sort((a, b) => a.pricePerNight - b.pricePerNight);
@@ -71,7 +73,7 @@ const SearchHotel = () => {
       filtered.sort((a, b) => b.rating - a.rating);
     }
     return filtered;
-  }, [search, sort, minGuests]);
+  }, [search, sort, minGuests, maxPrice]);
 
   return (
     <div className="w-screen h-screen overflow-x-hidden bg-white pb-8">
@@ -116,7 +118,18 @@ const SearchHotel = () => {
               <option value={4}>4+ guests</option>
               <option value={6}>6+ guests</option>
             </select>
-            {(search || sort !== "recommended" || minGuests > 0) && (
+            <select
+              value={maxPrice}
+              onChange={(e) => setMaxPrice(Number(e.target.value))}
+              className="select select-bordered"
+              aria-label="Maximum price per night"
+            >
+              <option value={0}>Any price</option>
+              <option value={30}>Up to $30/night</option>
+              <option value={40}>Up to $40/night</option>
+              <option value={60}>Up to $60/night</option>
+            </select>
+            {(search || sort !== "recommended" || minGuests > 0 || maxPrice > 0) && (
               <button
                 type="button"
                 className="btn btn-ghost"
@@ -124,6 +137,7 @@ const SearchHotel = () => {
                   setSearch("");
                   setSort("recommended");
                   setMinGuests(0);
+                  setMaxPrice(0);
                 }}
               >
                 Clear filters
